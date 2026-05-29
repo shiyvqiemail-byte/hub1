@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LMS 图书馆管理系统</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app" class="app-shell">
+    <section id="loginView" class="login-view">
+        <div class="login-panel">
+            <div class="brand-mark">LMS</div>
+            <h1>图书馆管理系统</h1>
+            <form id="loginForm" class="form-stack">
+                <label>
+                    <span>用户名</span>
+                    <input id="loginUsername" name="username" autocomplete="username" value="reader" required>
+                </label>
+                <label>
+                    <span>密码</span>
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" value="password" required>
+                </label>
+                <button class="primary-action" type="submit">登录</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="mainView" class="main-view hidden">
+        <aside class="sidebar">
+            <div>
+                <div class="brand-line">
+                    <span class="brand-dot"></span>
+                    <strong>LMS</strong>
+                </div>
+                <nav class="nav-tabs" aria-label="主导航">
+                    <button class="nav-tab active" type="button" data-tab="books">图书</button>
+                    <button class="nav-tab" type="button" data-tab="records">借阅</button>
+                </nav>
+            </div>
+            <div class="user-chip">
+                <span id="currentUserName">reader</span>
+                <button id="logoutBtn" class="ghost-action" type="button">退出</button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">图书管理</h2>
+                    <p id="pageMeta">库存、借阅与归还状态</p>
+                </div>
+                <button id="refreshBtn" class="secondary-action" type="button">刷新</button>
+            </header>
+
+            <section id="booksTab" class="tab-panel">
+                <div class="tool-grid">
+                    <form id="bookForm" class="book-form">
+                        <input id="bookIsbn" placeholder="ISBN" required>
+                        <input id="bookTitle" placeholder="书名" required>
+                        <input id="bookAuthor" placeholder="作者" required>
+                        <input id="bookPublisher" placeholder="出版社" required>
+                        <input id="bookCoverUrl" placeholder="封面 URL">
+                        <input id="bookTotalStock" type="number" min="0" placeholder="库存" required>
+                        <button id="saveBookBtn" class="primary-action" type="submit">新增图书</button>
+                        <button id="cancelEditBtn" class="ghost-action hidden" type="button">取消编辑</button>
+                    </form>
+
+                    <div class="borrow-box">
+                        <input id="borrowIsbn" placeholder="输入 ISBN 借阅">
+                        <button id="borrowBtn" class="secondary-action" type="button">借阅</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ISBN</th>
+                            <th>书名</th>
+                            <th>作者</th>
+                            <th>出版社</th>
+                            <th>总库存</th>
+                            <th>可借</th>
+                            <th>已借</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody id="bookRows"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="recordsTab" class="tab-panel hidden">
+                <div class="record-filter">
+                    <input id="recordUserId" type="number" min="1" placeholder="用户 ID">
+                    <button id="loadRecordsBtn" class="secondary-action" type="button">查询记录</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>记录</th>
+                            <th>用户</th>
+                            <th>图书</th>
+                            <th>条码</th>
+                            <th>借阅时间</th>
+                            <th>应还时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody id="recordRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
